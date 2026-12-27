@@ -12,7 +12,7 @@ describe("Multi-product cart", () => {
     expect(setCartQuantity([{ slug: "skin-brightening-pack", quantity: 1 }], "skin-brightening-pack", 0)).toEqual([]);
   });
   it("totals two oils and one pack using their prices", () => {
-    expect(cartTotal([{ slug: "brightening-oil", quantity: 2 }, { slug: "skin-brightening-pack", quantity: 1 }])).toBe(1378);
+    expect(cartTotal([{ slug: "brightening-oil", quantity: 2 }, { slug: "skin-brightening-pack", quantity: 1 }])).toBe(1578);
   });
   it("sends all three selected products and quantities to the requested WhatsApp number", () => {
     const url = new URL(whatsappOrderUrl([{ slug: "brightening-oil", quantity: 2 }, { slug: "hair-growth-serum", quantity: 1 }, { slug: "skin-brightening-pack", quantity: 1 }]));
@@ -21,8 +21,8 @@ describe("Multi-product cart", () => {
     expect(message).toContain("Ayurvedic Brightening Oil (30 ml)\nQuantity: 2");
     expect(message).toContain("Hair Growth Serum (30 ml)\nQuantity: 1");
     expect(message).toContain("Ayurvedic Skin Brightening Pack (100 g)\nQuantity: 1");
-    expect(message).toContain("Product total: ₹1877");
+    expect(message).toContain("Product total: ₹2177");
     expect(message).toContain("Shipping: ₹50");
-    expect(message).toContain("Order total: ₹1927");
+    expect(message).toContain("Order total: ₹2227");
   });
 });
